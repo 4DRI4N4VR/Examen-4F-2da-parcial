@@ -1,0 +1,55 @@
+﻿@page "/Canciones"
+@rendermode InteractiveServer
+
+<div class="container-fluid mt-3">
+    <h2>Gestión de Canciones</h2>
+
+    <div class="row g-2 mb-3">
+        <div class="col-md-6">
+            <div class="input-group">
+                <input class="form-control" @bind="input" placeholder="Título de canción..." />
+                <button class="btn btn-@(editando ? "warning" : "primary")" @onclick="Guardar">
+                    @(editando ? "Actualizar" : "Agregar")
+                </button>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <input class="form-control" @bind-value="filtro" @bind-value:event="oninput" placeholder="Filtrar (ej. summer)..." />
+        </div>
+    </div>
+    <div class="mb-3">
+        <button class="btn btn-sm btn-outline-info" @onclick='() => lista = lista.OrderBy(c => c).ToList()'>A-Z</button>
+        <button class="btn btn-sm btn-outline-info" @onclick='() => lista = lista.OrderByDescending(c => c).ToList()'>Z-A</button>
+    </div>
+    <ul class="list-group list-group-flush w-100">
+        @foreach (var c in lista.Where(x => x.Contains(filtro, StringComparison.OrdinalIgnoreCase)))
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                <span>@c</span>
+                <div>
+                    <button class="btn btn-sm btn-link text-primary" @onclick="() => Editar(c)">Modificar</button>
+                    <button class="btn btn-sm btn-link text-danger" @onclick="() => lista.Remove(c)">Eliminar</button>
+                </div>
+            </li>
+        }
+    </ul>
+</div>
+@code {
+    List<string> lista = new();
+    string input = "", filtro = "", original = "";
+    bool editando = false;
+
+    void Guardar()
+    {
+        if (string.IsNullOrWhiteSpace(input)) return;
+        if (editando) lista[lista.IndexOf(original)] = input.Trim();
+        else if (!lista.Contains(input)) lista.Add(input.Trim());
+        input = ""; editando = false;
+    }
+
+    void Editar(string c)
+    {
+        input = original = c;
+        editando = true;
+    }
+}

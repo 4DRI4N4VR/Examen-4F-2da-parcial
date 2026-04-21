@@ -1,0 +1,74 @@
+﻿@page "/Lista"
+@rendermode InteractiveServer
+
+<PageTitle>Lista de Actividades</PageTitle>
+
+<div class="container-fluid mt-3">
+    <h2 class="mb-4">Administrar actividades</h2>
+
+    <div class="mb-4">
+        <label class="form-label">Nueva actividad</label>
+        <div class="input-group">
+            <input type="text" class="form-control"
+                   placeholder="Escribe la actividad aquí..."
+                   @bind="nuevaActividad"
+                   @onkeyup="VerificarEnter" />
+            <button class="btn btn-primary" @onclick="AgregarActividad">
+                Agregar actividad
+            </button>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+
+    @if (coleccionActividades.Count == 0)
+    {
+        <p class="text-muted">No hay actividades por realizar.</p>
+    }
+    else
+    {
+        <div class="list-group list-group-flush w-100">
+            @foreach (var item in coleccionActividades)
+            {
+                <div class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                    <span style="font-size: 1.1rem;">@item</span>
+                    <button class="btn btn-outline-danger btn-sm"
+                            @onclick="() => EliminarActividad(item)">
+                        Eliminar
+                    </button>
+                </div>
+            }
+        </div>
+        
+        <div class="mt-4 pt-2 border-top">
+            <small class="text-secondary">Actividades totales: @coleccionActividades.Count</small>
+        </div>
+    }
+</div>
+
+@code {
+    private List<string> coleccionActividades = new List<string>();
+    private string nuevaActividad = string.Empty;
+
+    private void AgregarActividad()
+    {
+        if (!string.IsNullOrWhiteSpace(nuevaActividad))
+        {
+            coleccionActividades.Add(nuevaActividad.Trim());
+            nuevaActividad = string.Empty;
+        }
+    }
+
+    private void EliminarActividad(string actividadAEliminar)
+    {
+        coleccionActividades.Remove(actividadAEliminar);
+    }
+
+    private void VerificarEnter(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            AgregarActividad();
+        }
+    }
+}

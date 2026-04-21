@@ -1,0 +1,164 @@
+﻿@page "/RegistroProductos"
+@rendermode InteractiveServer
+
+<div class="container-fluid mt-3">
+    <h2>Registro de productos</h2>
+
+    <div class="mb-3">
+
+        <!-- Texto del campo -->
+        <label>No. de inventario</label>
+
+        <!-- Aquí se escribe el número -->
+        <input type="number" class="form-control" @bind="noInv" />
+    </div>
+
+    <div class="mb-3">
+
+        <!-- Texto del campo -->
+        <label>Descripción</label>
+
+        <!-- Aquí se escribe la descripción -->
+        <input type="text" class="form-control" @bind="desc" />
+    </div>
+
+    <div class="mb-3">
+
+        <!-- Texto del campo -->
+        <label class="d-block">Departamento</label>
+
+        <!-- Opciones para elegir el departamento -->
+        <input type="radio" name="d" @onchange='() => dep = "Frutas"' checked /> Frutas
+        <input type="radio" name="d" @onchange='() => dep = "Verduras"' /> Verduras
+        <input type="radio" name="d" @onchange='() => dep = "Lácteos"' /> Lácteos
+    </div>
+
+    <div class="mb-4">
+
+        <!-- Botón para guardar -->
+        <button class="btn btn-success" @onclick="Guardar">Guardar datos</button>
+
+        <!-- Botones para mostrar listas -->
+        <button class="btn btn-success" @onclick='() => Mostrar("Todas")'>Lista completa</button>
+        <button class="btn btn-success" @onclick='() => Mostrar("Frutas")'>Lista de frutas</button>
+        <button class="btn btn-success" @onclick='() => Mostrar("Verduras")'>Lista de verduras</button>
+        <button class="btn btn-success" @onclick='() => Mostrar("Lácteos")'>Lista de lácteos</button>
+    </div>
+
+    <!-- Si hay error, lo muestra -->
+    @if (error != "")
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <!-- Si se activa ver lista -->
+    @if (ver == true)
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>No. Inventario</th>
+                    <th>Descripción</th>
+                    <th>Departamento</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <!-- Recorre toda la lista -->
+                @for (int i = 0; i < listaNo.Count; i++)
+                {
+                    <!-- Si se pidió ver todas -->
+                    if (filtro == "Todas")
+                    {
+                        <tr>
+                            <td>@listaNo[i]</td>
+                            <td>@listaDesc[i]</td>
+                            <td>@listaDep[i]</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <!-- Si es un tipo específico -->
+                        if (listaDep[i] == filtro)
+                        {
+                            <tr>
+                                <td>@listaNo[i]</td>
+                                <td>@listaDesc[i]</td>
+                                <td>@listaDep[i]</td>
+                            </tr>
+                        }
+                    }
+                }
+
+            </tbody>
+        </table>
+
+        <!-- Botón para cerrar la lista -->
+        <button class="btn btn-success" @onclick="() => ver = false">Cerrar lista</button>
+    }
+</div>
+
+@code {
+
+    <!-- Listas donde se guardan los datos -->
+    List<int> listaNo = new List<int>();
+    List<string> listaDesc = new List<string>();
+    List<string> listaDep = new List<string>();
+
+    <!-- Variables donde se guardan los datos del usuario -->
+    int noInv;
+    string desc = "";
+    string dep = "Frutas";
+
+    <!-- Variables de control -->
+    string error = "";
+    string filtro = "Todas";
+    bool ver = false;
+
+    <!-- Función para guardar datos -->
+    void Guardar()
+    {
+        <!-- Limpia el error -->
+        error = "";
+
+        <!-- Variable para saber si se repite -->
+        bool repetido = false;
+
+        <!-- Recorre la lista -->
+        for (int i = 0; i < listaNo.Count; i++)
+        {
+            <!-- Si encuentra uno igual -->
+            if (listaNo[i] == noInv)
+            {
+                repetido = true;
+            }
+        }
+
+        <!-- Si está repetido -->
+        if (repetido == true)
+        {
+            error = "Error: número repetido";
+        }
+        else
+        {
+            <!-- Guarda los datos -->
+            listaNo.Add(noInv);
+            listaDesc.Add(desc);
+            listaDep.Add(dep);
+
+            <!-- Limpia los campos -->
+            noInv = 0;
+            desc = "";
+        }
+    }
+
+    <!-- Función para mostrar lista -->
+    void Mostrar(string tipo)
+    {
+        <!-- Guarda el tipo de lista -->
+        filtro = tipo;
+
+        <!-- Activa la tabla -->
+        ver = true;
+    }
+}

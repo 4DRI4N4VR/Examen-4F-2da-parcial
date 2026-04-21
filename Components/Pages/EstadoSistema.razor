@@ -1,0 +1,36 @@
+﻿<div class="estado @ClaseColor">
+    <h4>@Mensaje</h4>
+    <p>Código: @CodigoEstado</p>
+</div>
+
+@code {
+    [Parameter]
+    public int CodigoEstado { get; set; }
+
+    private string Mensaje;
+    private string ClaseColor;
+
+    protected override void OnParametersSet()
+    {
+        if (CodigoEstado == 200)
+        {
+            Mensaje = "Sistema Operacional";
+            ClaseColor = "verde";
+        }
+        else if (CodigoEstado == 404)
+        {
+            Mensaje = "Recurso No Encontrado";
+            ClaseColor = "amarillo";
+        }
+        else if (CodigoEstado == 500)
+        {
+            Mensaje = "Error Interno del Servidor";
+            ClaseColor = "rojo";
+        }
+        else
+        {
+            Mensaje = "Estado Desconocido";
+            ClaseColor = "gris";
+        }
+    }
+}

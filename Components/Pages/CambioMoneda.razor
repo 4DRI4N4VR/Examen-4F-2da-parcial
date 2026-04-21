@@ -1,0 +1,51 @@
+﻿@page "/cambiomoneda"
+@rendermode InteractiveServer
+
+<h3>Cambio de moneda</h3>
+
+<div>
+    <label>Pesos</label>
+    <input type="number" class="form-control" @bind="pesos" />
+</div>
+
+<br />
+
+<button class="btn btn-primary" @onclick="CalcularCambio">
+    Calcular cambio
+</button>
+
+<br />
+<br />
+
+<div>
+    <label>Dólares</label>
+    <input class="form-control" @bind="dolares" readonly />
+</div>
+
+<div>
+    <label>Euros</label>
+    <input class="form-control" @bind="euros" readonly />
+</div>
+
+<div>
+    <label>Libras</label>
+    <input class="form-control" @bind="libras" readonly />
+</div>
+
+@code {
+    double pesos;
+    double dolares;
+    double euros;
+    double libras;
+
+    double tasaDolar = 0.058;
+    double tasaEuro = 0.054;
+    double tasaLibra = 0.046;
+
+    void CalcularCambio()
+    {
+        dolares = pesos * tasaDolar;
+        euros = pesos * tasaEuro;
+        libras = pesos * tasaLibra;
+    }
+}

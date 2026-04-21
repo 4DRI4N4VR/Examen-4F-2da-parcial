@@ -1,0 +1,63 @@
+﻿@page "/Primos"
+@rendermode InteractiveServer
+
+<PageTitle>Números primos</PageTitle>
+
+<div class="container-fluid mt-3">
+    <h1 class="mb-4">Numeros primos</h1>
+
+    <div class="row align-items-center mb-3">
+        <div class="col-auto">
+            <label class="form-label">Número entero</label>
+        </div>
+        <div class="col">
+            <input type="number" class="form-control" @bind="limiteUsuario" />
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <button class="btn btn-primary" @onclick="GenerarListaPrimos">
+            Generar primos
+        </button>
+    </div>
+    @if (listaPrimos.Count > 0)
+    {
+        <h2 class="mb-3">Números primos</h2>
+        <div class="list-group list-group-flush w-100">
+            @for (int i = 0; i < listaPrimos.Count; i++)
+            {
+                <div class="list-group-item p-3 @(i % 2 == 0 ? "bg-light" : "bg-white") border-0">
+                    @listaPrimos[i]
+                </div>
+            }
+        </div>
+    }
+</div>
+@code {
+    private int limiteUsuario;
+    private List<int> listaPrimos = new List<int>();
+
+    private void GenerarListaPrimos()
+    {
+        listaPrimos.Clear();
+        for (int i = 2; i <= limiteUsuario; i++)
+        {
+            if (EsPrimo(i))
+            {
+                listaPrimos.Add(i);
+            }
+        }
+    }
+    private bool EsPrimo(int numero)
+    {
+        if (numero <= 1) return false;
+        if (numero == 2) return true;
+        if (numero % 2 == 0) return false;
+
+        for (int i = 3; i <= Math.Sqrt(numero); i += 2)
+        {
+            if (numero % i == 0) return false;
+        }
+        return true;
+    }
+}
